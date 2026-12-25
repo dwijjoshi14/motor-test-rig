@@ -52,6 +52,8 @@ python3 -m unittest discover -s tests -v
 
 ## Run the demo
 
+![Mock bench readout with current, temperature and torque plots, mean Kt 0.0403 N m/A, peak efficiency 85.3 percent and a PASS verdict](demo/screenshot.png)
+
 Live demo: https://dwijjoshi14.github.io/demos/motor-test-rig/
 
 Or from the repo root:
