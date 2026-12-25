@@ -1,0 +1,38 @@
+MOTOR TEST RIG: STEP TEST REPORT
+==============================================================
+Verdict: PASS
+Backend: mock
+Data source: synthetic mock capture. No motor was run.
+Samples: 240 at 6 duty steps
+Torque arm: 80 mm
+No load current: 0.55 A
+
+PER STEP STEADY VALUES
+--------------------------------------------------------------
+  Duty     Speed    Torque  Current    Temp       Kt     Eff
+     %       rpm       N m        A       C    N m/A       %
+   0.0       2.5    0.0005    0.006    25.0      n/a     0.1
+  20.0    1073.5    0.0053    0.679    27.1   0.0409     3.7
+  40.0    2154.9    0.0215    1.074    29.3   0.0410    19.1
+  60.0    3233.2    0.0474    1.743    32.3   0.0398    39.4
+  80.0    4311.7    0.0837    2.649    37.5   0.0399    61.8
+ 100.0    5394.0    0.1313    3.838    47.1   0.0399    85.3
+
+COMPUTED CONSTANTS
+--------------------------------------------------------------
+Mean torque constant: 0.0403 N m/A
+Peak efficiency: 85.3 %
+Max steady current: 3.84 A
+Max steady temperature: 47.1 C
+
+CHECKS
+--------------------------------------------------------------
+[PASS] step capture: 5 loaded steps captured (need 5)
+[PASS] temperature: max steady 47.1 C (limit 75 C)
+[PASS] current: max steady 3.84 A (limit 8.0 A)
+[PASS] torque constant: mean 0.0403 N m/A, all loaded steps inside 0.030 to 0.050
+[PASS] efficiency: peak 85.3% (need 55%)
+
+FINAL VERDICT: PASS
+
+The mock backend produces synthetic data. Bench hardware is not built yet.
