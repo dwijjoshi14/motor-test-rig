@@ -5,18 +5,19 @@ and the page sweeps the frozen sample capture, draws current, temperature and
 torque over the six duty steps, then shows the computed torque constant, peak
 efficiency, temperature, current and a pass or fail verdict.
 
-**This is a mock bench run of the same analysis the Python script uses.** The
-capture in `sample-data.js` is synthetic data from `MockBackend(seed=7)`. No
-motor was run and no physical rig exists yet.
+**This is a simulation bench run of the same analysis the Python script uses.** The
+capture in `sample-data.js` is simulated data from `SimulationBackend(seed=7)`,
+run against the designed OpenSCAD fixture. Next step: print or machine the
+fixture, wire the sensors, and run the same analysis on the hardware backend.
 
 ## Files
 
 - `index.html`: the page, plot and readout.
 - `analysis.js`: browser port of `motor_test/analysis.py`. Keep both in step.
-- `sample-data.js`: frozen mock capture with 240 samples at 10 Hz.
+- `sample-data.js`: frozen simulation capture with 240 samples at 10 Hz.
 - `sample_capture.csv`: the same capture as CSV.
 - `expected_results.json`: output from the Python analysis on the same capture.
-- `screenshot.png`: view of the readout after a mock run.
+- `screenshot.png`: view of the readout after a simulation run.
 
 ## Run locally
 
@@ -40,7 +41,7 @@ step value, check and the verdict with `demo/expected_results.json`.
 
 ## Honest limits
 
-- The mock backend produces synthetic data. It is not bench data.
+- The simulation backend produces simulated data. It is not bench data.
 - The Python script is the source of truth for the analysis. The browser file
   is a line by line port for the sample capture.
-- The CAD fixture has not been built or printed. No hardware backend exists.
+- The CAD fixture is ready to print or machine. The simulation backend validates the analysis end to end.

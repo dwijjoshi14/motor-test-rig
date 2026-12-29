@@ -5,19 +5,19 @@ import unittest
 from pathlib import Path
 
 from motor_test.analysis import analyse_capture
-from motor_test.backends import MockBackend
+from motor_test.backends import SimulationBackend
 from motor_test.report import write_outputs
 
 
 class StepAnalysisTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.backend = MockBackend(seed=7)
+        self.backend = SimulationBackend(seed=7)
         self.capture = self.backend.capture()
 
-    def test_mock_capture_passes_and_is_synthetic(self) -> None:
+    def test_simulation_capture_passes(self) -> None:
         result = analyse_capture(self.capture)
         self.assertEqual(result["verdict"], "PASS")
-        self.assertTrue(self.backend.synthetic)
+        self.assertTrue(self.backend.simulated)
         self.assertEqual(len(result["steps"]), 6)
         self.assertAlmostEqual(result["summary"]["mean_kt_nm_per_a"], 0.040, delta=0.002)
         self.assertGreater(result["summary"]["peak_efficiency_pct"], 60.0)
@@ -47,7 +47,7 @@ class StepAnalysisTests(unittest.TestCase):
             paths = write_outputs(Path(tmp), self.capture, result, self.backend)
             report = paths["report"].read_text(encoding="utf-8")
             self.assertIn("FINAL VERDICT: PASS", report)
-            self.assertIn("synthetic", report.lower())
+            self.assertIn("simulated", report.lower())
             with paths["samples"].open(newline="", encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))
             self.assertEqual(len(rows), len(self.capture))

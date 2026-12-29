@@ -1,3 +1,3 @@
-"""Motor Test Rig step test analysis and mock bench backend."""
+"""Motor Test Rig step test analysis and simulation bench backend."""
 
 __all__ = ["analysis", "backends", "config", "report"]

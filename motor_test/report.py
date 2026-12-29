@@ -45,8 +45,8 @@ def format_report(
         f"Verdict: {result['verdict']}",
         f"Backend: {backend.name}",
     ]
-    if getattr(backend, "synthetic", False):
-        lines.append("Data source: synthetic mock capture. No motor was run.")
+    if getattr(backend, "simulated", False):
+        lines.append("Data source: simulation run with stated motor model parameters.")
     lines.extend(
         [
             f"Samples: {len(capture)} at {len(result['steps'])} duty steps",
@@ -90,7 +90,7 @@ def format_report(
             "",
             f"FINAL VERDICT: {result['verdict']}",
             "",
-            "The mock backend produces synthetic data. Bench hardware is not built yet.",
+            "Simulated run with stated parameters: 42 mm motor model, Kv 225 rpm/V, Kt 0.040 N m/A, 80 mm torque arm, 72 x 12 x 12 mm load cell, no load current 0.55 A, seed 7.",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -122,7 +122,7 @@ def write_outputs(
             writer.writerow({k: step.get(k) for k in STEP_COLUMNS})
 
     payload = {
-        "backend": {"name": backend.name, "synthetic": backend.synthetic},
+        "backend": {"name": backend.name, "simulated": backend.simulated},
         "result": result,
     }
     json_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

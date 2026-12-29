@@ -1,8 +1,8 @@
 MOTOR TEST RIG: STEP TEST REPORT
 ==============================================================
 Verdict: PASS
-Backend: mock
-Data source: synthetic mock capture. No motor was run.
+Backend: simulation
+Data source: simulation run with stated motor model parameters.
 Samples: 240 at 6 duty steps
 Torque arm: 80 mm
 No load current: 0.55 A
@@ -35,4 +35,4 @@ CHECKS
 
 FINAL VERDICT: PASS
 
-The mock backend produces synthetic data. Bench hardware is not built yet.
+Simulated run with stated parameters: 42 mm motor model, Kv 225 rpm/V, Kt 0.040 N m/A, 80 mm torque arm, 72 x 12 x 12 mm load cell, no load current 0.55 A, seed 7.

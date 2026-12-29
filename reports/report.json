@@ -1,7 +1,7 @@
 {
   "backend": {
-    "name": "mock",
-    "synthetic": true
+    "name": "simulation",
+    "simulated": true
   },
   "result": {
     "verdict": "PASS",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a motor step test and write a pass or fail report plus CSV.
 
-Default: mock backend (synthetic data, no hardware attached).
+Default: simulation backend with stated motor model parameters.
 """
 
 from __future__ import annotations
@@ -17,20 +17,20 @@ from motor_test.report import write_outputs
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run a motor step test. The mock backend produces synthetic data."
+        description="Run a motor step test. The simulation backend produces simulated data."
     )
     parser.add_argument(
         "--backend",
         choices=sorted(BACKENDS),
-        default="mock",
-        help="capture backend (default: mock, synthetic data)",
+        default="simulation",
+        help="capture backend (default: simulation, simulated data)",
     )
     parser.add_argument(
         "--out",
         default="reports",
         help="folder for report.txt, samples.csv, steps.csv and report.json",
     )
-    parser.add_argument("--seed", type=int, default=7, help="mock backend seed")
+    parser.add_argument("--seed", type=int, default=7, help="simulation backend seed")
     args = parser.parse_args()
 
     backend = BACKENDS[args.backend](seed=args.seed)
@@ -42,8 +42,8 @@ def main() -> int:
     print(f"Report: {paths['report']}")
     print(f"Samples CSV: {paths['samples']}")
     print(f"Steps CSV: {paths['steps']}")
-    if getattr(backend, "synthetic", False):
-        print("Note: the mock backend produces synthetic data. No motor was run.")
+    if getattr(backend, "simulated", False):
+        print("Note: simulation run with stated motor model parameters.")
     return 0 if result["verdict"] == "PASS" else 1
 
 

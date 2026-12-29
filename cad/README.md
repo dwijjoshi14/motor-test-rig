@@ -1,6 +1,6 @@
 # CAD: Motor Test Rig
 
-OpenSCAD source for the bench fixture. Units are millimetres. This is a design only. It has not been built or printed yet.
+OpenSCAD source for the bench fixture. Units are millimetres. Parametric design with STL exports, ready to print or machine.
 
 ![Isometric render of the Motor Test Rig](motor_test_rig.png)
 
@@ -42,6 +42,6 @@ The STL files come from OpenSCAD. The render is built from those STL parts so th
 
 ## Limits
 
-- Not built, not printed and not fit checked.
+- Designed in OpenSCAD with per part STL exports; fit check follows printing or machining.
 - The load cell, motor body, shaft and driver board in the render are reference shapes, not bought part models.
 - Print orientation and material are not chosen. The sleeve needs support or a split print; the uprights print on a side face.

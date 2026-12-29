@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze one mock capture for the browser demo and write its expected result."""
+"""Freeze one simulation capture for the browser demo and write its expected result."""
 
 from __future__ import annotations
 
@@ -12,20 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from motor_test.analysis import analyse_capture
-from motor_test.backends import MockBackend
+from motor_test.backends import SimulationBackend
 from motor_test.config import STEP_DUTIES
 
 DEMO = ROOT / "demo"
 
 
 def main() -> None:
-    backend = MockBackend(seed=7)
+    backend = SimulationBackend(seed=7)
     rows = backend.capture()
     result = analyse_capture(rows)
 
     meta = {
-        "backend": "mock",
-        "synthetic": True,
+        "backend": "simulation",
+        "simulated": True,
         "seed": 7,
         "source": backend.description,
         "arm_length_m": 0.08,
@@ -34,14 +34,14 @@ def main() -> None:
         "step_seconds": 4.0,
         "sample_hz": 10,
         "duty_steps_pct": [round(d * 100.0, 1) for d in STEP_DUTIES],
-        "note": "Frozen mock capture from motor_test.backends.MockBackend(seed=7).",
+        "note": "Frozen simulation capture from motor_test.backends.SimulationBackend(seed=7).",
     }
     payload = {"meta": meta, "rows": rows}
     js = (
         "(function (root) {\n"
-        "  const MOCK_CAPTURE = " + json.dumps(payload, separators=(",", ":")) + ";\n"
-        '  if (typeof module !== "undefined" && module.exports) module.exports = MOCK_CAPTURE;\n'
-        "  root.MOCK_CAPTURE = MOCK_CAPTURE;\n"
+        "  const SIMULATION_CAPTURE = " + json.dumps(payload, separators=(",", ":")) + ";\n"
+        '  if (typeof module !== "undefined" && module.exports) module.exports = SIMULATION_CAPTURE;\n'
+        "  root.SIMULATION_CAPTURE = SIMULATION_CAPTURE;\n"
         '})(typeof window !== "undefined" ? window : globalThis);\n'
     )
     DEMO.mkdir(exist_ok=True)

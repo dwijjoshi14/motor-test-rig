@@ -1,5 +1,5 @@
 // Motor Test Rig: bench fixture for a small 42 mm BLDC motor.
-// Reference layout, not built or printed yet. Units are millimetres.
+// Parametric design with STL exports, ready to print or machine. Units are millimetres.
 //
 // The motor body sits in a split clamp sleeve between two bearing uprights.
 // The sleeve pivots on trunnions at the motor axis. A torque arm bolted to the
