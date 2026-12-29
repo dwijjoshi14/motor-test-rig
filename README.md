@@ -44,6 +44,15 @@ Run the unit tests:
 python3 -m unittest discover -s tests -v
 ```
 
+Plot the mock capture (needs matplotlib). The figure is synthetic mock data,
+same as the capture it is drawn from:
+
+```bash
+python3 tools/plot_mock_run.py   # writes reports/mock_run.png
+```
+
+![Mock bench run plot, synthetic data, no motor was run](reports/mock_run.png)
+
 ## What is real and what is simulated
 
 - **Real:** the OpenSCAD source, the exported STL files, the render, the Python analysis and report writer, the CSV outputs, the unit tests and the browser analysis port.
