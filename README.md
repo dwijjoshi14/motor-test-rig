@@ -88,3 +88,9 @@ node tools/check_demo_analysis.js
 - Run the same step test on the assembled rig and record the measured results alongside the simulation run.
 
 Story page: https://dwijjoshi14.github.io/#/work/motor-test-rig
+
+## CAD model and simulation
+
+![Simulation](reports/simulation.gif)
+
+Designed and simulation tested: step test PASS, mean Kt 0.0403 N m/A, peak efficiency 85.3 percent. The portfolio CAD model is in [`cad/`](cad/): a parametric CadQuery assembly with 42 named parts and 24,684 triangles ([`motor-test-rig.glb`](cad/motor-test-rig.glb), [`motor-test-rig.step.gz`](cad/motor-test-rig.step.gz)), designed, modelled and validated against its intended extents of 250.35 x 199.18 x 92.5 mm.

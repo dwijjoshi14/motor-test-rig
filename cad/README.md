@@ -45,3 +45,7 @@ The STL files come from OpenSCAD. The render is built from those STL parts so th
 - Designed in OpenSCAD with per part STL exports; fit check follows printing or machining.
 - The load cell, motor body, shaft and driver board in the render are reference shapes, not bought part models.
 - Print orientation and material are not chosen. The sleeve needs support or a split print; the uprights print on a side face.
+
+## Portfolio CAD model
+
+`motor-test-rig.glb` is the parametric CadQuery solid assembly shown on the portfolio, 42 named parts and 24,684 triangles, extents 250.35 x 199.18 x 92.5 mm. `motor-test-rig.step.gz` is the same assembly as a gzipped STEP file in millimetres (100 solids). Designed, modelled and validated; dimensions follow the project data where the repo names a part and are design choices where it does not.
